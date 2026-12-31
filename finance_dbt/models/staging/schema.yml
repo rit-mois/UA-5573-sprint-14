@@ -1,0 +1,55 @@
+version: 2
+
+sources:
+  - name: raw
+    schema: main
+    tables:
+      - name: raw_customers
+      - name: raw_orders
+      - name: raw_payments
+
+models:
+  - name: stg_customers
+    description: "Підготовлені дані клієнтів."
+    columns:
+      - name: customer_id
+        description: "Первинний ключ клієнта."
+        data_tests: [unique, not_null]
+      - name: first_name
+        description: "Ім’я клієнта."
+      - name: last_name
+        description: "Прізвище клієнта."
+      - name: email
+        description: "Електронна адреса з вихідних даних."
+      - name: signup_date
+        description: "Дата реєстрації клієнта."
+
+  - name: stg_orders
+    description: "Підготовлені замовлення зі стандартизованими ключами й типом дати."
+    columns:
+      - name: order_id
+        description: "Первинний ключ замовлення."
+        data_tests: [unique, not_null]
+      - name: customer_id
+        description: "Ідентифікатор клієнта, який зробив замовлення."
+      - name: order_date
+        description: "Дата й час замовлення."
+      - name: status
+        description: "Статус замовлення."
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['completed', 'returned', 'placed', 'shipped']
+
+  - name: stg_payments
+    description: "Підготовлені платежі із сумами, конвертованими з центів у долари."
+    columns:
+      - name: payment_id
+        description: "Первинний ключ платежу."
+        data_tests: [unique, not_null]
+      - name: order_id
+        description: "Ідентифікатор замовлення, за яке здійснено платіж."
+      - name: payment_method
+        description: "Спосіб оплати."
+      - name: amount
+        description: "Сума платежу в доларах."

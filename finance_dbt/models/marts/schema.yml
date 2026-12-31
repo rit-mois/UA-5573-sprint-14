@@ -1,0 +1,45 @@
+version: 2
+
+models:
+  - name: fct_orders
+    description: "Вітрина замовлень із даними про оплату."
+    columns:
+      - name: order_id
+        description: "Первинний ключ замовлення у вітрині."
+        data_tests: [unique, not_null]
+      - name: customer_id
+        description: "Ідентифікатор клієнта зі stg_customers."
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('stg_customers')
+                field: customer_id
+      - name: order_date
+        description: "Дата й час замовлення."
+      - name: status
+        description: "Статус замовлення."
+      - name: payment_method
+        description: "Спосіб оплати замовлення."
+      - name: amount
+        description: "Сума платежу в доларах."
+
+  - name: dim_customers
+    description: "Один рядок на клієнта з історією замовлень і сумою виконаних замовлень."
+    columns:
+      - name: customer_id
+        description: "Первинний ключ клієнта у вітрині."
+        data_tests: [unique, not_null]
+      - name: first_name
+        description: "Ім’я клієнта."
+      - name: last_name
+        description: "Прізвище клієнта."
+      - name: signup_date
+        description: "Дата реєстрації клієнта."
+      - name: first_order_date
+        description: "Дата й час першого замовлення."
+      - name: most_recent_order_date
+        description: "Дата й час останнього замовлення."
+      - name: number_of_orders
+        description: "Кількість усіх замовлень клієнта."
+      - name: total_lifetime_value
+        description: "Сума оплат за виконані замовлення в доларах. За відсутності таких замовлень дорівнює 0."

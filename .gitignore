@@ -1,0 +1,5 @@
+/finance_dbt/analytics.duckdb
+/finance_dbt/analytics.duckdb.wal
+/finance_dbt/target/
+/finance_dbt/logs/
+/finance_dbt/.user.yml
